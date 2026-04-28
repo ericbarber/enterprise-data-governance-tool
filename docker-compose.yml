@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: digc
+      POSTGRES_USER: digc
+      POSTGRES_PASSWORD: digc_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U digc -d digc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8080
+      DATABASE_URL: postgres://digc:digc_dev_password@postgres:5432/digc
+      RUST_LOG: digc_api=debug,tower_http=info,sqlx=warn
+      CORS_ALLOWED_ORIGIN: http://localhost:5173
+      AUTH_MODE: development
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:

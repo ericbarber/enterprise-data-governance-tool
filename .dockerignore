@@ -1,0 +1,10 @@
+target/
+.git/
+.terraform/
+infra/terraform/.terraform/
+.env
+.env.*
+!.env.example
+*.log
+docker-compose.yml
+

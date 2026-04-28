@@ -1,0 +1,16 @@
+target/
+.codex
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+coverage/
+node_modules/

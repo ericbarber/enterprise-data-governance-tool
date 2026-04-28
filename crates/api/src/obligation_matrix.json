@@ -1,0 +1,212 @@
+{
+  "version": "2026.04-foundation",
+  "last_reviewed": "2026-04-25",
+  "notice": "Foundation obligation matrix for intake routing and evidence planning. It is not legal advice and must be validated against contract clauses, CUI Registry markings, current state laws, and organizational policy before production use.",
+  "rules": [
+    {
+      "id": "cmmc-level-2-cui",
+      "title": "CMMC Level 2 CUI handling",
+      "severity": "high",
+      "rationale": "The request involves CUI or CMMC Level 2 drivers. The system boundary, access controls, audit evidence, encryption, incident response, and CUI handling practices must be reviewed before build authorization.",
+      "applies_when": {
+        "contains_cui": true,
+        "any_classifications": ["controlled_unclassified_information"],
+        "any_regulatory_drivers": ["cmmc_level_2", "nist_sp_800_171", "dfars_252_204_7012", "federal_cui_program"]
+      },
+      "required_reviews": ["security", "data_owner", "data_steward", "architecture"],
+      "evidence": [
+        "System boundary and data-flow description",
+        "CUI category or subcategory identification",
+        "Authorization and role model for CUI access",
+        "Encryption approach for data at rest and in transit",
+        "Audit logging and monitoring plan",
+        "Incident response and breach escalation contacts",
+        "Supplier, subcontractor, or external service inventory"
+      ],
+      "control_mappings": [
+        "CMMC Level 2",
+        "NIST SP 800-171 Rev. 2 families: AC, AU, CM, IA, IR, MP, RA, SC, SI",
+        "DFARS 252.204-7012",
+        "Federal CUI Program"
+      ],
+      "source_refs": ["dod-cmmc", "nist-800-171-r2"]
+    },
+    {
+      "id": "fci-handling",
+      "title": "Federal Contract Information handling",
+      "severity": "medium",
+      "rationale": "Federal Contract Information requires security review and contract-aware handling even when the request does not include CUI.",
+      "applies_when": {
+        "any_classifications": ["federal_contract_information"]
+      },
+      "required_reviews": ["security", "data_owner", "architecture"],
+      "evidence": [
+        "Contract or program association",
+        "FCI access-control plan",
+        "Data-flow and storage location",
+        "External sharing constraints"
+      ],
+      "control_mappings": [
+        "FAR 52.204-21",
+        "CMMC Level 1 or higher when contractually required"
+      ],
+      "source_refs": ["dod-cmmc"]
+    },
+    {
+      "id": "state-breach-pii",
+      "title": "State breach notification exposure",
+      "severity": "high",
+      "rationale": "The request contains PII and state jurisdictions. Breach notification duties vary by jurisdiction and must be considered before implementation.",
+      "applies_when": {
+        "contains_pii": true,
+        "any_regulatory_drivers": ["state_breach_notification"]
+      },
+      "required_reviews": ["privacy", "security", "data_steward"],
+      "evidence": [
+        "Applicable state or territory jurisdictions",
+        "Personal information elements in scope",
+        "Encryption and key-management approach",
+        "Breach response owner and escalation path",
+        "Notification deadline and regulator-notice assessment",
+        "Data minimization and retention justification"
+      ],
+      "control_mappings": [
+        "State breach notification laws",
+        "Incident response",
+        "Audit and accountability",
+        "Data minimization"
+      ],
+      "source_refs": ["ncsl-breach-laws"]
+    },
+    {
+      "id": "state-consumer-privacy",
+      "title": "State consumer privacy assessment",
+      "severity": "medium",
+      "rationale": "The request may implicate comprehensive state consumer privacy obligations, including purpose limitation, consumer rights, vendor obligations, and sensitive-data handling.",
+      "applies_when": {
+        "any_regulatory_drivers": ["state_consumer_privacy"],
+        "any_sensitive_data_types": ["consumer_profile", "precise_geolocation", "biometric", "genetic", "child_data"]
+      },
+      "required_reviews": ["privacy", "data_owner", "data_steward"],
+      "evidence": [
+        "Purpose and lawful business use",
+        "Sensitive data categories",
+        "Consumer rights and deletion/correction/access impact",
+        "Processor/vendor handling assessment",
+        "Data minimization and retention rationale"
+      ],
+      "control_mappings": [
+        "State consumer privacy laws",
+        "Privacy impact assessment",
+        "Vendor and processor governance"
+      ],
+      "source_refs": ["ncsl-consumer-privacy"]
+    },
+    {
+      "id": "ai-training-restriction",
+      "title": "AI training restriction",
+      "severity": "high",
+      "rationale": "The request creates or uses AI-ready data while training approval is absent or data is AI training restricted. The default posture should separate retrieval/inference use from model training use.",
+      "applies_when": {
+        "ai_training_approved": false,
+        "any_request_kinds": ["ai_ready_dataset", "ml_model"],
+        "any_classifications": ["ai_training_restricted"]
+      },
+      "required_reviews": ["ai_governance", "privacy", "data_owner"],
+      "evidence": [
+        "Approved AI use statement",
+        "Training prohibition or approval record",
+        "Dataset card or AI-ready dataset description",
+        "Retrieval/inference access controls",
+        "Prompt, output, and human-review requirements where applicable"
+      ],
+      "control_mappings": [
+        "AI governance",
+        "Purpose limitation",
+        "Data minimization",
+        "Model/data lineage"
+      ],
+      "source_refs": ["internal-ai-governance"]
+    },
+    {
+      "id": "external-sharing",
+      "title": "External sharing review",
+      "severity": "high",
+      "rationale": "External sharing changes risk, contract obligations, audit expectations, and privacy/security controls. Sharing must be approved before build or release.",
+      "applies_when": {
+        "external_sharing": true
+      },
+      "required_reviews": ["security", "privacy", "data_owner", "architecture"],
+      "evidence": [
+        "Recipient or external party inventory",
+        "Data sharing agreement or contract language",
+        "Export and CUI dissemination review",
+        "Minimum necessary data set",
+        "Transfer mechanism and encryption plan"
+      ],
+      "control_mappings": [
+        "Third-party risk",
+        "Access control",
+        "System and communications protection",
+        "Privacy sharing controls"
+      ],
+      "source_refs": ["internal-policy"]
+    },
+    {
+      "id": "cross-border-transfer",
+      "title": "Cross-border transfer review",
+      "severity": "high",
+      "rationale": "Cross-border processing or transfer may conflict with residency, export, contract, or privacy requirements.",
+      "applies_when": {
+        "cross_border_transfer": true
+      },
+      "required_reviews": ["security", "privacy", "architecture"],
+      "evidence": [
+        "Destination countries or regions",
+        "Residency requirement",
+        "Transfer mechanism",
+        "Encryption and key custody approach",
+        "Contract and export-control review"
+      ],
+      "control_mappings": [
+        "Data residency",
+        "Export control",
+        "Privacy transfer controls",
+        "System and communications protection"
+      ],
+      "source_refs": ["internal-policy"]
+    },
+    {
+      "id": "legal-hold-retention",
+      "title": "Retention and legal hold review",
+      "severity": "medium",
+      "rationale": "Retention requirements or legal hold status must be preserved through pipeline, analytics, dataset, and model lifecycle decisions.",
+      "applies_when": {
+        "legal_hold": true,
+        "retention_required": true
+      },
+      "required_reviews": ["data_owner", "data_steward", "privacy"],
+      "evidence": [
+        "Records schedule or retention requirement",
+        "Legal hold owner if applicable",
+        "Deletion, archival, and purge behavior",
+        "Downstream dataset and model retention impact"
+      ],
+      "control_mappings": [
+        "Records management",
+        "Privacy retention controls",
+        "Data lifecycle governance"
+      ],
+      "source_refs": ["internal-records-policy"]
+    }
+  ],
+  "sources": {
+    "dod-cmmc": "https://dodcio.defense.gov/CMMC/About/-DoD/",
+    "nist-800-171-r2": "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final",
+    "ncsl-breach-laws": "https://www.ncsl.org/telecommunication-and-it/security-breach-notification-laws",
+    "ncsl-consumer-privacy": "https://www.ncsl.org/technology-and-communication/data-security-laws-private-sector",
+    "internal-ai-governance": "Internal AI governance policy placeholder",
+    "internal-policy": "Internal policy placeholder",
+    "internal-records-policy": "Internal records policy placeholder"
+  }
+}

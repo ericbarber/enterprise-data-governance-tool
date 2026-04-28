@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DIGC Intake Tool</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Data Intake Governance Console</p>
+          <h1>Govern the front door for data, analytics, metrics, ML, and AI-ready datasets.</h1>
+          <p class="hero-copy">
+            Capture the request, classify the data, route the reviews, and preserve the evidence before build work starts.
+          </p>
+        </div>
+        <aside class="status-card" aria-live="polite">
+          <span class="status-dot" id="apiDot"></span>
+          <div>
+            <strong id="apiStatus">Checking API</strong>
+            <span id="apiDetail">Waiting for readiness response.</span>
+          </div>
+        </aside>
+      </header>
+
+      <nav class="app-nav" aria-label="Application sections">
+        <button class="nav-tab active" data-view="workbench" type="button">
+          <strong>Workbench</strong>
+          <span>Review queue, assurance, evidence, and approvals</span>
+        </button>
+        <button class="nav-tab" data-view="new-request" type="button">
+          <strong>New request</strong>
+          <span>Submit a governed intake package</span>
+        </button>
+        <button class="nav-tab" data-view="education" type="button">
+          <strong>Guide</strong>
+          <span>Acronyms, classifications, and requirements</span>
+        </button>
+      </nav>
+
+      <main class="app-views">
+        <section class="view-panel active" data-view-panel="workbench">
+          <div class="layout workbench-layout">
+            <section class="panel queue-panel">
+              <div class="panel-heading split">
+                <div>
+                  <p class="eyebrow">Assignment queue</p>
+                  <h2>Requests</h2>
+                </div>
+                <button class="ghost-action" id="refreshButton" type="button">Refresh</button>
+              </div>
+              <form id="requestLookupForm" class="request-lookup" aria-label="Find request by ID">
+                <label>
+                  Request ID lookup
+                  <input id="requestLookupInput" name="request_id" placeholder="80d35c64-fbe5-44a9-b0c2-437a64dbe233" />
+                </label>
+                <button class="ghost-action" type="submit">Open</button>
+                <small id="requestLookupStatus">Paste a request UUID to open its workflow, reviews, assurance, and clarifications.</small>
+              </form>
+              <div id="workflowQueue" class="workflow-queue" aria-live="polite"></div>
+              <div id="requestList" class="request-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel detail-panel">
+              <div class="panel-heading">
+                <p class="eyebrow">Evidence trail</p>
+                <h2 id="detailTitle">Select a request</h2>
+              </div>
+              <div id="requestDetail" class="detail-empty">
+                Choose a request from the queue to review required approvals and record decisions.
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view-panel="new-request">
+          <section class="panel intake-panel intake-page">
+            <div class="panel-heading">
+              <p class="eyebrow">New request</p>
+              <h2>Intake package</h2>
+            </div>
+
+            <form id="intakeForm" class="form-grid">
+              <label>
+                Title
+                <input name="title" required value="Build governed supplier risk dataset" />
+              </label>
+
+              <label>
+                Request type
+                <select name="request_kind" required>
+                  <option value="data_pipeline">Data pipeline</option>
+                  <option value="analytics">Analytics</option>
+                  <option value="metric">Metric</option>
+                  <option value="ml_model">ML model</option>
+                  <option value="ai_ready_dataset" selected>AI-ready dataset</option>
+                </select>
+              </label>
+
+              <label class="span-2">
+                Summary
+                <textarea name="summary" required>Create an AI-ready dataset for controlled supplier risk analysis and retrieval-augmented reporting.</textarea>
+              </label>
+
+              <label>
+                Business sponsor
+                <input name="business_sponsor" required value="Supply Chain Operations" />
+              </label>
+
+              <label>
+                Data owner
+                <input name="data_owner" required value="Data Governance Office" />
+              </label>
+
+              <label class="span-2">
+                Data sources
+                <textarea name="data_sources" required>supplier_master
+contract_quality_metrics
+inspection_findings</textarea>
+                <small>Use one source per line or comma-separated values.</small>
+              </label>
+
+              <label class="span-2">
+                Intended use
+                <textarea name="intended_use" required>Governed reporting, metrics, and approved LLM retrieval. No model training without a separate approval.</textarea>
+              </label>
+
+              <div id="catalogNotice" class="catalog-notice span-2" aria-live="polite">
+                Loading classification catalog.
+              </div>
+              <div id="classificationCatalog" class="catalog-fields span-2"></div>
+
+              <label class="span-2">
+                Additional CUI categories or subcategories
+                <textarea name="additional_cui_categories"></textarea>
+                <small>Use one category per line or comma-separated values when the catalog does not contain the needed value.</small>
+              </label>
+
+              <label class="span-2">
+                Retention requirement
+                <input name="retention_requirement" value="Retain according to contract, records schedule, and legal hold instructions." />
+              </label>
+
+              <label class="span-2">
+                Data residency requirement
+                <input name="data_residency_requirement" value="Store and process in approved U.S. environments only." />
+              </label>
+
+              <div id="classificationFlags" class="flags span-2"></div>
+
+              <button class="ghost-action span-2" id="evaluateButton" type="button">Evaluate obligations</button>
+              <div id="obligationPanel" class="obligation-panel span-2" aria-live="polite">
+                Run obligation evaluation to preview required reviews, evidence, and control mappings before submission.
+              </div>
+
+              <button class="primary-action span-2" type="submit">Submit governed request</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="view-panel" data-view-panel="education">
+          <section class="panel education-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Plain-language guide</p>
+              <h2>Before you classify the data</h2>
+            </div>
+            <div id="educationContent" class="education-content" aria-live="polite">
+              Loading education content.
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="requestCardTemplate">
+      <button class="request-card" type="button">
+        <span class="card-topline">
+          <span class="status-chip"></span>
+          <span class="kind-chip"></span>
+        </span>
+        <strong></strong>
+        <small></small>
+      </button>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

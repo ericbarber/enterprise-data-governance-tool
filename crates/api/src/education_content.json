@@ -1,0 +1,485 @@
+{
+  "version": "2026.04-foundation",
+  "last_reviewed": "2026-04-25",
+  "notice": "Plain-language guidance for request submitters and reviewers. This content explains why the intake fields exist, but it is not legal advice and does not replace review by privacy, legal, security, records, contracting, or CUI program officials.",
+  "overview": [
+    {
+      "title": "Why classification matters",
+      "body": "The answers in this section decide who must review the request, what evidence must be collected, where the data may be stored, and whether the data can be used for analytics, retrieval, or model training."
+    },
+    {
+      "title": "Use the safest reasonable answer",
+      "body": "If you are unsure whether a request contains CUI, FCI, PII, sensitive data, or state-regulated data, select the flag and let the reviewer remove it later. Under-classifying data creates more risk than over-routing a review."
+    },
+    {
+      "title": "Jurisdiction does not mean server location only",
+      "body": "State jurisdiction usually depends on whose personal information is represented, not only where the database or application runs. Use US-ALL when records may include people from many states."
+    }
+  ],
+  "acronyms": [
+    {
+      "term": "AI",
+      "expansion": "Artificial Intelligence",
+      "plain_language": "Software that performs tasks that usually require human judgment, such as summarizing, classifying, predicting, or generating text."
+    },
+    {
+      "term": "C3PAO",
+      "expansion": "CMMC Third-Party Assessment Organization",
+      "plain_language": "An authorized assessor organization that can perform certain CMMC certification assessments."
+    },
+    {
+      "term": "CJIS",
+      "expansion": "Criminal Justice Information Services",
+      "plain_language": "FBI criminal justice information requirements. Select this when law enforcement or criminal justice information may be involved."
+    },
+    {
+      "term": "CMMC",
+      "expansion": "Cybersecurity Maturity Model Certification",
+      "plain_language": "The Department of Defense cybersecurity assessment program for contractors that handle FCI or CUI."
+    },
+    {
+      "term": "CUI",
+      "expansion": "Controlled Unclassified Information",
+      "plain_language": "Unclassified information that still requires safeguarding or sharing controls because a law, regulation, contract, or government-wide policy says so."
+    },
+    {
+      "term": "DFARS",
+      "expansion": "Defense Federal Acquisition Regulation Supplement",
+      "plain_language": "Defense contracting rules. DFARS 252.204-7012 is commonly associated with safeguarding covered defense information and cyber incident reporting."
+    },
+    {
+      "term": "FCI",
+      "expansion": "Federal Contract Information",
+      "plain_language": "Information provided by or generated for the federal government under a contract that is not intended for public release."
+    },
+    {
+      "term": "FERPA",
+      "expansion": "Family Educational Rights and Privacy Act",
+      "plain_language": "Federal privacy law for education records."
+    },
+    {
+      "term": "GLBA",
+      "expansion": "Gramm-Leach-Bliley Act",
+      "plain_language": "Federal law that applies to certain financial information and financial institutions."
+    },
+    {
+      "term": "HIPAA",
+      "expansion": "Health Insurance Portability and Accountability Act",
+      "plain_language": "Federal privacy and security rules for protected health information."
+    },
+    {
+      "term": "IRS 1075",
+      "expansion": "IRS Publication 1075",
+      "plain_language": "Safeguards for federal tax information."
+    },
+    {
+      "term": "LLM",
+      "expansion": "Large Language Model",
+      "plain_language": "A model that works with language, such as chat, summarization, question answering, or drafting."
+    },
+    {
+      "term": "ML",
+      "expansion": "Machine Learning",
+      "plain_language": "A type of analytics that learns patterns from data to classify, predict, rank, or recommend."
+    },
+    {
+      "term": "NIST",
+      "expansion": "National Institute of Standards and Technology",
+      "plain_language": "A federal agency that publishes cybersecurity and privacy standards and guidance."
+    },
+    {
+      "term": "PCI DSS",
+      "expansion": "Payment Card Industry Data Security Standard",
+      "plain_language": "Security standard for payment card data."
+    },
+    {
+      "term": "PHI",
+      "expansion": "Protected Health Information",
+      "plain_language": "Health information that can identify a person and is protected under HIPAA or similar rules."
+    },
+    {
+      "term": "PII",
+      "expansion": "Personally Identifiable Information",
+      "plain_language": "Information that identifies, contacts, locates, or can reasonably be linked to a person."
+    },
+    {
+      "term": "POA&M",
+      "expansion": "Plan of Action and Milestones",
+      "plain_language": "A documented remediation plan for security requirements that are not yet fully met."
+    },
+    {
+      "term": "RAG",
+      "expansion": "Retrieval-Augmented Generation",
+      "plain_language": "An AI pattern where an LLM answers using retrieved approved documents or data instead of training the model on that data."
+    },
+    {
+      "term": "SPRS",
+      "expansion": "Supplier Performance Risk System",
+      "plain_language": "A government system used for certain defense supplier assessment reporting."
+    }
+  ],
+  "classification_help": [
+    {
+      "field": "Public",
+      "plain_language": "Information approved for public release.",
+      "examples": ["Published reports", "Public website content"],
+      "when_to_select": "Only select when the data owner confirms the information is approved for public release."
+    },
+    {
+      "field": "Internal",
+      "plain_language": "Information intended for organization use but not public release.",
+      "examples": ["Internal process metrics", "Draft operating reports"],
+      "when_to_select": "Use for routine internal business data without special legal or contract restrictions."
+    },
+    {
+      "field": "Confidential",
+      "plain_language": "Sensitive business information that could cause harm if disclosed.",
+      "examples": ["Pricing models", "Supplier performance data", "Non-public strategy"],
+      "when_to_select": "Use when disclosure would create business, operational, reputational, or contractual risk."
+    },
+    {
+      "field": "FCI",
+      "plain_language": "Federal contract information that is not public.",
+      "examples": ["Contract deliverables", "Contract performance details"],
+      "when_to_select": "Use when the data was provided by, or generated for, the federal government under a contract."
+    },
+    {
+      "field": "CUI",
+      "plain_language": "Unclassified information that still requires federal safeguarding or dissemination controls.",
+      "examples": ["Controlled technical information", "Export-controlled technical data", "Certain procurement information"],
+      "when_to_select": "Use when contract language, markings, agency guidance, or the CUI Registry indicates safeguarding or dissemination controls are required."
+    },
+    {
+      "field": "PII",
+      "plain_language": "Information linked or linkable to an individual person.",
+      "examples": ["Name plus address", "Employee ID", "Government ID", "Email tied to a person"],
+      "when_to_select": "Use whenever data can identify or reasonably be linked to a person."
+    },
+    {
+      "field": "PHI",
+      "plain_language": "Identifiable health information.",
+      "examples": ["Diagnosis", "Treatment data", "Health plan member data"],
+      "when_to_select": "Use when health information is present and may be covered by HIPAA or similar obligations."
+    },
+    {
+      "field": "State regulated",
+      "plain_language": "Personal information that may trigger state privacy, breach, biometric, health, child, or other state-specific obligations.",
+      "examples": ["Consumer profile data", "Precise geolocation", "Biometric data"],
+      "when_to_select": "Use when records include people from one or more U.S. states or territories and personal information is involved."
+    },
+    {
+      "field": "AI training restricted",
+      "plain_language": "Data may be usable for approved retrieval or analytics, but not for training or fine-tuning a model without a separate approval.",
+      "examples": ["CUI dataset for retrieval", "PII-containing support records"],
+      "when_to_select": "Use by default when governed data is intended for LLM retrieval but not model training."
+    }
+  ],
+  "sensitive_data_help": [
+    {
+      "field": "Direct identifiers",
+      "plain_language": "Values that directly identify a person.",
+      "examples": ["Name", "Email address", "Phone number", "Employee ID"],
+      "why_it_matters": "Direct identifiers usually make a dataset PII and may trigger privacy, breach, access-control, and minimization requirements."
+    },
+    {
+      "field": "Government ID",
+      "plain_language": "Identifiers issued by a government.",
+      "examples": ["Social Security number", "Driver license number", "Passport number"],
+      "why_it_matters": "Government IDs are commonly high-risk personal information under breach notification laws."
+    },
+    {
+      "field": "Financial account",
+      "plain_language": "Account, card, banking, payment, or financial transaction information.",
+      "examples": ["Bank account number", "Payment card data", "Loan account details"],
+      "why_it_matters": "Financial data can trigger GLBA, PCI DSS, fraud, breach, and vendor-control obligations."
+    },
+    {
+      "field": "Credentials",
+      "plain_language": "Secrets or access values that could let someone log in or impersonate a user.",
+      "examples": ["Passwords", "API keys", "Tokens", "Security questions"],
+      "why_it_matters": "Credentials require strong controls and should not be copied into analytics or AI datasets unless explicitly approved."
+    },
+    {
+      "field": "Health",
+      "plain_language": "Information about a person's health, care, diagnosis, treatment, payment for care, or health plan.",
+      "examples": ["Diagnosis", "Treatment notes", "Health plan member data"],
+      "why_it_matters": "Health data may be PHI under HIPAA or covered by state health privacy laws even when HIPAA does not apply."
+    },
+    {
+      "field": "Biometric",
+      "plain_language": "Body or behavior measurements used to identify a person.",
+      "examples": ["Fingerprint", "Face template", "Voiceprint", "Retina scan"],
+      "why_it_matters": "Biometric laws can impose consent, notice, retention, and deletion requirements."
+    },
+    {
+      "field": "Genetic",
+      "plain_language": "Information about inherited characteristics or genetic testing.",
+      "examples": ["DNA results", "Genetic marker data"],
+      "why_it_matters": "Genetic information can be highly sensitive and may trigger state genetic privacy and anti-discrimination obligations."
+    },
+    {
+      "field": "Precise geolocation",
+      "plain_language": "Location data detailed enough to show where a person is or has been.",
+      "examples": ["GPS traces", "Device location history"],
+      "why_it_matters": "Precise location is commonly treated as sensitive personal information and may require separate privacy review."
+    },
+    {
+      "field": "Child data",
+      "plain_language": "Information about minors or users reasonably known to be children.",
+      "examples": ["Student profiles", "Minor account records"],
+      "why_it_matters": "Child data may trigger children's privacy, school data, consent, and heightened safety requirements."
+    },
+    {
+      "field": "Education",
+      "plain_language": "Student, school, transcript, enrollment, or education-service records.",
+      "examples": ["Grades", "Enrollment status", "Student ID"],
+      "why_it_matters": "Education records may be subject to FERPA or state student privacy laws."
+    },
+    {
+      "field": "Employment",
+      "plain_language": "Worker, applicant, contractor, payroll, performance, or HR records.",
+      "examples": ["Performance review", "Compensation", "Applicant data"],
+      "why_it_matters": "Employment data can have state privacy, labor, retention, access, and internal policy requirements."
+    },
+    {
+      "field": "Race or ethnicity",
+      "plain_language": "Information describing racial, ethnic, or similar identity.",
+      "examples": ["Race", "Ethnicity", "Tribal affiliation"],
+      "why_it_matters": "This is commonly sensitive data and may require purpose, fairness, and access-control review."
+    },
+    {
+      "field": "Religious belief",
+      "plain_language": "Information about a person's religion or beliefs.",
+      "examples": ["Religious affiliation", "Accommodation request details"],
+      "why_it_matters": "This is commonly sensitive data and should be minimized and tightly controlled."
+    },
+    {
+      "field": "Sexual orientation",
+      "plain_language": "Information about sexual orientation or related identity.",
+      "examples": ["Self-reported orientation", "Benefits records revealing household status"],
+      "why_it_matters": "This is sensitive data and requires privacy review before analytics or AI use."
+    },
+    {
+      "field": "Citizenship or immigration",
+      "plain_language": "Information about citizenship, visa, immigration, or work authorization status.",
+      "examples": ["Visa status", "I-9 details", "Citizenship status"],
+      "why_it_matters": "These records can create privacy, discrimination, retention, and access-control risk."
+    },
+    {
+      "field": "Criminal justice",
+      "plain_language": "Information related to criminal justice, law enforcement, investigations, or court records.",
+      "examples": ["Arrest record", "Investigation data", "CJIS data"],
+      "why_it_matters": "Criminal justice data may require CJIS, law-enforcement-sensitive, records, and dissemination controls."
+    },
+    {
+      "field": "Union membership",
+      "plain_language": "Information showing labor union membership or activity.",
+      "examples": ["Union status", "Dues records"],
+      "why_it_matters": "This is commonly sensitive employment-related information and should be minimized."
+    },
+    {
+      "field": "Online identifier",
+      "plain_language": "Digital identifiers that can track or recognize a person or device.",
+      "examples": ["Cookie ID", "Device ID", "IP address", "Advertising ID"],
+      "why_it_matters": "Online identifiers can become personal information when linked to a person, account, or profile."
+    },
+    {
+      "field": "Consumer profile",
+      "plain_language": "A profile, score, segment, or prediction about a person or household.",
+      "examples": ["Risk score", "Preference segment", "Behavior prediction"],
+      "why_it_matters": "Profiles can trigger consumer privacy rights, opt-out, fairness, automated decision, and AI governance review."
+    }
+  ],
+  "regulatory_driver_help": [
+    {
+      "field": "CMMC Level 2",
+      "plain_language": "Defense contractor cybersecurity assessment level for systems that process, store, or transmit CUI.",
+      "when_to_select": "Select when the request is tied to a defense contract, CUI, DFARS 252.204-7012, or an environment intended for CMMC Level 2."
+    },
+    {
+      "field": "NIST SP 800-171",
+      "plain_language": "The 110 security requirements used to protect CUI in nonfederal systems under CMMC Level 2.",
+      "when_to_select": "Select when CUI is present or contract language references NIST SP 800-171."
+    },
+    {
+      "field": "DFARS 252.204-7012",
+      "plain_language": "Defense contracting clause for safeguarding covered defense information and reporting cyber incidents.",
+      "when_to_select": "Select when the contract, subcontract, statement of work, or security addendum references this clause."
+    },
+    {
+      "field": "Federal CUI Program",
+      "plain_language": "Government-wide program for designating, marking, safeguarding, disseminating, decontrolling, and disposing of CUI.",
+      "when_to_select": "Select when the data is marked CUI, appears in a CUI Registry category, or is created for a federal agency under CUI rules."
+    },
+    {
+      "field": "State breach notification",
+      "plain_language": "State and territory laws that may require notice after unauthorized access to personal information.",
+      "when_to_select": "Select when PII or sensitive personal information is present."
+    },
+    {
+      "field": "State consumer privacy",
+      "plain_language": "State laws that can grant consumer rights and require privacy notices, purpose limits, opt-outs, and sensitive data controls.",
+      "when_to_select": "Select when consumer, resident, profile, online identifier, biometric, geolocation, child, or other sensitive personal data may be present."
+    },
+    {
+      "field": "HIPAA",
+      "plain_language": "Federal privacy and security rules for protected health information.",
+      "when_to_select": "Select when health information is handled by or for a covered entity or business associate."
+    },
+    {
+      "field": "GLBA",
+      "plain_language": "Federal law for certain financial institutions and customer financial information.",
+      "when_to_select": "Select when financial institution, lending, banking, brokerage, insurance, or customer financial information is involved."
+    },
+    {
+      "field": "FERPA",
+      "plain_language": "Federal law for student education records.",
+      "when_to_select": "Select when student records, school records, transcripts, grades, or education service data are involved."
+    },
+    {
+      "field": "CJIS",
+      "plain_language": "FBI criminal justice information requirements.",
+      "when_to_select": "Select when law enforcement, criminal justice, or CJIS-derived information is involved."
+    },
+    {
+      "field": "IRS 1075",
+      "plain_language": "Safeguard requirements for federal tax information.",
+      "when_to_select": "Select when the data includes federal tax return or return information."
+    },
+    {
+      "field": "PCI DSS",
+      "plain_language": "Payment card industry security standard.",
+      "when_to_select": "Select when payment card account data or cardholder data is in scope."
+    },
+    {
+      "field": "Export Control",
+      "plain_language": "Rules that restrict access to certain technical data, defense articles, dual-use items, or controlled technology.",
+      "when_to_select": "Select when technical data, controlled technical information, ITAR, EAR, or export-restricted data may be involved."
+    },
+    {
+      "field": "Internal Policy",
+      "plain_language": "Organization-specific policy, contract, retention, ethics, AI, or governance requirement.",
+      "when_to_select": "Select when a data owner, steward, policy office, or contract requires controls beyond public law or regulation."
+    }
+  ],
+  "cmmc_level_2_help": {
+    "summary": "For this intake tool, CMMC Level 2 means the request may enter an environment where CUI must be protected with controls aligned to NIST SP 800-171 Revision 2. The intake should capture enough evidence to confirm the data type, system boundary, reviewers, access model, audit logging, encryption, incident response, and supplier involvement before build approval.",
+    "submitter_questions": [
+      "Is the request tied to a federal or defense contract?",
+      "Does the contract, agency, marking, or data owner identify CUI or FCI?",
+      "Will the pipeline, analytics workspace, dataset, model, vector store, or export process store or transmit CUI?",
+      "Will any subcontractor, vendor, SaaS platform, AI service, or external recipient touch the data?",
+      "Is model training prohibited, allowed only after approval, or allowed by contract and policy?"
+    ],
+    "evidence_to_collect": [
+      "Contract, clause, or data owner reference that explains why CUI or FCI is in scope",
+      "CUI category or subcategory and whether CUI Specified applies",
+      "System boundary and approved hosting environment",
+      "Role-based access model and named data owner or steward",
+      "Encryption, logging, retention, incident response, and external sharing constraints"
+    ]
+  },
+  "state_requirement_guidance": {
+    "summary": "All U.S. states, the District of Columbia, Guam, Puerto Rico, and the U.S. Virgin Islands have breach notification laws. Comprehensive consumer privacy laws are a changing state-by-state patchwork. The intake tool records jurisdictions so privacy and legal reviewers can determine which obligations apply.",
+    "what_submitters_should_do": [
+      "Select US-ALL when the data may include people from many states or when the source population is unknown.",
+      "Select specific states when the data set is limited to known residents or customers in those states.",
+      "Select State breach notification when PII is present.",
+      "Select State consumer privacy when consumer, resident, profile, biometric, child, geolocation, online identifier, or sensitive personal data may be present.",
+      "Describe retention and residency requirements when the data must stay in specific environments or be kept for a defined period."
+    ],
+    "reviewer_questions": [
+      "Whose personal information is represented?",
+      "Which states or territories are in scope?",
+      "Does the data include government ID, account credentials, health, biometric, child, geolocation, or consumer profile data?",
+      "Would encrypted data create a breach-notification safe harbor under applicable state law?",
+      "Are consumer rights, deletion, access, correction, or opt-out obligations relevant?",
+      "Is an external vendor, processor, recipient, or downstream system involved?"
+    ],
+    "common_requirement_types": [
+      {
+        "type": "Breach notification",
+        "plain_language": "Every state and several territories have breach notification laws, but definitions, notice timing, regulator notice, consumer notice, and safe harbors vary.",
+        "submitter_action": "Select the jurisdictions represented by the people in the data and select State breach notification when PII is present."
+      },
+      {
+        "type": "Comprehensive consumer privacy",
+        "plain_language": "Some states have broad consumer privacy laws that may create access, deletion, correction, portability, opt-out, notice, sensitive data, and assessment obligations.",
+        "submitter_action": "Select State consumer privacy when consumer, resident, household, profile, online identifier, biometric, geolocation, child, or other sensitive personal data may be present."
+      },
+      {
+        "type": "Sensitive data specific laws",
+        "plain_language": "Biometric, genetic, health, student, child, employee, financial, data broker, and online tracking laws may apply even when a state does not have a broad privacy law.",
+        "submitter_action": "Select each sensitive data category that may appear, even if it is not the main purpose of the request."
+      },
+      {
+        "type": "Vendor and external sharing",
+        "plain_language": "Sharing with a vendor, processor, subcontractor, analytics platform, AI service, or downstream system can add contract, privacy, security, and CUI dissemination requirements.",
+        "submitter_action": "Select External sharing and name the receiving parties or systems in the request summary or evidence."
+      },
+      {
+        "type": "Residency, retention, and legal hold",
+        "plain_language": "State, contract, records, and litigation requirements may control where data is processed and how long it must be retained or deleted.",
+        "submitter_action": "Enter known retention, deletion, legal hold, and approved-region requirements instead of leaving them for implementation teams to infer."
+      }
+    ],
+    "high_attention_examples": [
+      {
+        "jurisdiction": "US-ALL",
+        "plain_language": "Use when the dataset may include people from multiple states or the covered population is unknown.",
+        "why_it_matters": "Privacy and breach obligations may need to be evaluated across all applicable jurisdictions."
+      },
+      {
+        "jurisdiction": "US-CA",
+        "plain_language": "California has mature consumer privacy requirements and breach notification obligations.",
+        "why_it_matters": "Consumer rights, sensitive personal information, sharing/sale concepts, and notices may require review."
+      },
+      {
+        "jurisdiction": "US-CO",
+        "plain_language": "Colorado has comprehensive privacy requirements and breach notification obligations.",
+        "why_it_matters": "Sensitive data, profiling, consumer rights, and controller/processor responsibilities may require review."
+      },
+      {
+        "jurisdiction": "US-CT",
+        "plain_language": "Connecticut has comprehensive privacy requirements and breach notification obligations.",
+        "why_it_matters": "Personal data rights and sensitive data processing may require review."
+      },
+      {
+        "jurisdiction": "US-TX",
+        "plain_language": "Texas has privacy and breach notification obligations that may apply to covered data.",
+        "why_it_matters": "Consumer data processing, sensitive data, and breach escalation may require review."
+      },
+      {
+        "jurisdiction": "US-VA",
+        "plain_language": "Virginia has comprehensive privacy requirements and breach notification obligations.",
+        "why_it_matters": "Consumer rights, sensitive data, and controller/processor obligations may require review."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "DoD CMMC overview",
+      "url": "https://dodcio.defense.gov/CMMC/About/-DoD/"
+    },
+    {
+      "label": "NIST CUI glossary",
+      "url": "https://csrc.nist.gov/glossary/term/controlled_unclassified_information"
+    },
+    {
+      "label": "NARA CUI Program",
+      "url": "https://www.archives.gov/cui/about"
+    },
+    {
+      "label": "NARA CUI Registry",
+      "url": "https://www.archives.gov/cui"
+    },
+    {
+      "label": "NCSL breach notification laws",
+      "url": "https://www.ncsl.org/telecommunication-and-it/security-breach-notification-laws"
+    },
+    {
+      "label": "NCSL privacy glossary",
+      "url": "https://www.ncsl.org/legislative-staff/in-dc/task-forces/task-force-on-artificial-intelligence-cybersecurity-and-privacy/legislator-privacy-guide-and-glossary-of-privacy-terms"
+    }
+  ]
+}
